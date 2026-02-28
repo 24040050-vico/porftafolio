@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unidad 3 — Portafolio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/unidades.css">
+  <style>
+  /* ======================================
+     UNIDAD 3 — API DEV CYCLE ANIMATION
+     ====================================== */
+  .dev-pipeline{
+    width: min(360px, 100%);
+    height: 260px;
+    position: relative;
+    justify-self: center;
+    align-self: center;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    box-shadow: 0 18px 60px rgba(0,0,0,.70), 0 0 0 1px rgba(255,255,255,.04) inset;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform .35s ease, filter .35s ease, box-shadow .35s ease;
+  }
+  .dev-pipeline::before{
+    content:"";
+    position:absolute;
+    inset:-35%;
+    background: radial-gradient(420px 260px at 72% 22%, rgba(255,255,255,.11), transparent 60%);
+    opacity:.75;
+    animation: devSheen 5.6s ease-in-out infinite alternate;
+    pointer-events:none;
+  }
+  @keyframes devSheen{
+    0%{  transform: translate(-2%,-2%) rotate(-2deg); }
+    100%{ transform: translate(2%, 2%) rotate( 2deg); }
+  }
+
+  /* Núcleo */
+  .dev-core{
+    position:absolute;
+    left:50%; top:50%;
+    transform: translate(-50%,-50%);
+    width: 110px; height: 110px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.16);
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.16), rgba(255,255,255,.05) 55%, rgba(0,0,0,.25) 100%);
+    box-shadow: 0 0 22px rgba(220,235,255,.12), 0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.05) inset;
+    display:grid;
+    place-items:center;
+    text-align:center;
+    animation: devCoreFloat 4.4s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes devCoreFloat{
+    0%,100%{ transform: translate(-50%,-50%) translateY(0);   }
+    50%{     transform: translate(-50%,-50%) translateY(-7px); }
+  }
+
+  /* Anillos */
+  .dev-core-ring{
+    position:absolute;
+    border-radius:999px;
+    border: 1px solid rgba(255,255,255,.10);
+    box-shadow: 0 0 20px rgba(220,235,255,.08);
+  }
+  .dev-core-ring.r1{
+    inset:-18px;
+    animation: devSpin1 9s linear infinite;
+  }
+  .dev-core-ring.r2{
+    inset:-34px;
+    border-style:dashed;
+    opacity:.40;
+    animation: devSpin2 14s linear infinite reverse;
+  }
+  @keyframes devSpin1{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+  @keyframes devSpin2{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+
+  .dev-core-inner{ position:relative; z-index:2; }
+  .dev-core-title{
+    display:block;
+    font-weight:900;
+    font-size:20px;
+    letter-spacing:1px;
+    color:#e8edf5;
+    text-shadow:0 0 12px rgba(220,235,255,.22);
+  }
+  .dev-core-sub{
+    display:block;
+    margin-top:2px;
+    font-size:11px;
+    letter-spacing:.6px;
+    color:rgba(207,214,226,.72);
+  }
+  .dev-core-scan{
+    position:absolute;
+    inset:8px;
+    border-radius:999px;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.10), transparent 55%);
+    animation: devCoreScan 3s ease-in-out infinite;
+  }
+  @keyframes devCoreScan{
+    0%,100%{ transform:scale(1);    opacity:.28; }
+    50%{     transform:scale(1.08); opacity:.65; }
+  }
+
+  /* Nodos */
+  .dev-node{
+    position:absolute;
+    width:80px; height:36px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(0,0,0,.35);
+    backdrop-filter:blur(6px);
+    box-shadow:0 10px 22px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset;
+    display:grid;
+    place-items:center;
+    color:rgba(232,237,245,.90);
+    font-weight:800;
+    font-size:10px;
+    letter-spacing:.8px;
+    transition: transform .25s ease, filter .25s ease, background .25s ease;
+    animation: devNodePop 4s ease-in-out infinite;
+    z-index:3;
+  }
+  .dev-node span{ filter:drop-shadow(0 0 6px rgba(220,235,255,.14)); }
+  @keyframes devNodePop{
+    0%,100%{ transform:translateY(0);    }
+    50%{     transform:translateY(-4px); }
+  }
+
+  /* Posiciones de los 6 nodos */
+  .dn1{ left:6%;   top:10%;    animation-delay:0s;    }
+  .dn2{ right:6%;  top:10%;    animation-delay:.4s;   }
+  .dn3{ right:2%;  top:42%;    animation-delay:.8s;   }
+  .dn4{ right:6%;  bottom:8%;  animation-delay:1.2s;  }
+  .dn5{ left:6%;   bottom:8%;  animation-delay:1.6s;  }
+  .dn6{ left:2%;   top:42%;    animation-delay:2.0s;  }
+
+  /* Rayos */
+  .dev-beam{
+    position:absolute;
+    left:50%; top:50%;
+    width:2px;
+    transform-origin: bottom center;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,.22), transparent);
+    opacity:.45;
+    filter:blur(.2px);
+    animation: devBeamPulse 2.8s ease-in-out infinite;
+    z-index:1;
+  }
+  .db1{ height:100px; transform:translate(-50%,-50%) rotate(-50deg);  animation-delay:0s;    }
+  .db2{ height: 90px; transform:translate(-50%,-50%) rotate(50deg);   animation-delay:.7s;   }
+  .db3{ height:115px; transform:translate(-50%,-50%) rotate(130deg);  animation-delay:1.4s;  }
+  .db4{ height: 95px; transform:translate(-50%,-50%) rotate(-130deg); animation-delay:2.1s;  }
+  @keyframes devBeamPulse{
+    0%,100%{ opacity:.18; }
+    50%{     opacity:.65; }
+  }
+
+  /* Pulsos viajando */
+  .dev-pulse{
+    position:absolute;
+    width:7px; height:7px;
+    border-radius:999px;
+    background:rgba(245,248,252,.92);
+    box-shadow:0 0 14px rgba(220,235,255,.70);
+    left:50%; top:50%;
+    z-index:4;
+    animation: devPulseFly 2.6s ease-in-out infinite;
+  }
+  .dp1{ animation-delay:0s;    --px:62px;  --py:-52px; }
+  .dp2{ animation-delay:.87s;  --px:-62px; --py:30px;  }
+  .dp3{ animation-delay:1.74s; --px:18px;  --py:62px;  }
+  @keyframes devPulseFly{
+    0%{   transform:translate(-50%,-50%) scale(.5); opacity:0; }
+    8%{                                             opacity:1; }
+    85%{  transform:translate(calc(-50% + var(--px,50px)), calc(-50% + var(--py,-50px))) scale(1.2); opacity:.8; }
+    100%{ transform:translate(calc(-50% + var(--px,50px)), calc(-50% + var(--py,-50px))) scale(.6); opacity:0; }
+  }
+
+  /* Hover */
+  .dev-pipeline:hover{
+    transform:translateY(-10px);
+    filter:brightness(1.10);
+    box-shadow:0 32px 95px rgba(0,0,0,.90), 0 0 0 1px rgba(255,255,255,.10) inset, 0 0 70px rgba(220,235,255,.12);
+  }
+  .dev-pipeline:hover .dev-node{
+    transform:translateY(-3px) scale(1.03);
+    filter:drop-shadow(0 0 12px rgba(220,235,255,.22));
+    background:rgba(0,0,0,.48);
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .dev-pipeline *{ animation:none !important; transition:none !important; }
+  }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="bg-orb spin" style="width:10px;height:10px;left:10%;top:18%;--dx:40px;--dy:-60px;--dur:18s;--s:1.15;"></span>
+    <span class="bg-orb" style="width:7px;height:7px;left:22%;top:72%;--dx:-30px;--dy:-70px;--dur:22s;--s:1.10;"></span>
+    <span class="bg-orb spin" style="width:12px;height:12px;left:46%;top:26%;--dx:55px;--dy:-40px;--dur:20s;--s:1.20;"></span>
+    <span class="bg-orb" style="width:8px;height:8px;left:64%;top:62%;--dx:35px;--dy:-85px;--dur:24s;--s:1.12;"></span>
+  </div>
+
+  <div class="container">
+    <header class="nav">
+      <div class="nav-left logo" onclick="location.href='index.html#inicio'">
+        <span class="logo-icon"></span><span class="logo-text">PORTAFOLIO</span>
+      </div>
+      <nav class="nav-right" id="navMagic">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="introduccion.html" class="nav-link">Introducción</a>
+        <div class="nav-item">
+          <a href="#unidades" class="nav-link">Unidades ▾</a>
+          <ul class="submenu">
+            <li><a href="unidad1.html">INTRODUCCIÓN AL DESARROLLO WEB ORIENTADO A SERVICIOS</a></li>
+            <li><a href="unidad2.html">IMPLEMENTACIÓN DE API</a></li>
+            <li><a href="unidad3.html">DESARROLLO API</a></li>
+            <li><a href="unidad4.html">IMPLEMENTACIÓN</a></li>
+          </ul>
+        </div>
+        <a href="perfil.html" class="nav-link">Perfil</a>
+        <span class="nav-underline" aria-hidden="true"></span>
+      </nav>
+    </header>
+
+    <hr>
+
+    <!-- INTRO -->
+    <div class="introduccion" id="introduccion">
+      <h2>UNIDAD 3. Desarrollo de una Interfaz de Programación de Aplicaciones (API)</h2>
+      <p>
+        Desarrollar una Interfaz de Programación de Aplicaciones (API) que permita la comunicación eficiente entre diferentes sistemas y
+        aplicaciones, facilitando el acceso, manipulación y gestión de datos de manera segura,
+        escalable y estandarizada, a fin de optimizar procesos, integrar servicios y proporcionar
+        funcionalidades reutilizables para clientes y desarrolladores.
+      </p>
+
+      <!-- ANIMACIÓN UNIDAD 3: API Dev Pipeline -->
+      <div class="dev-pipeline" aria-hidden="true" title="Ciclo de desarrollo de API">
+
+        <!-- Núcleo central -->
+        <div class="dev-core">
+          <span class="dev-core-ring r1"></span>
+          <span class="dev-core-ring r2"></span>
+          <div class="dev-core-inner">
+            <span class="dev-core-title">API</span>
+            <span class="dev-core-sub">Dev Cycle</span>
+          </div>
+          <span class="dev-core-scan"></span>
+        </div>
+
+        <!-- Nodos del ciclo -->
+        <div class="dev-node dn1"><span>ANÁLISIS</span></div>
+        <div class="dev-node dn2"><span>DISEÑO</span></div>
+        <div class="dev-node dn3"><span>CÓDIGO</span></div>
+        <div class="dev-node dn4"><span>PRUEBAS</span></div>
+        <div class="dev-node dn5"><span>DOCS</span></div>
+        <div class="dev-node dn6"><span>DEPLOY</span></div>
+
+        <!-- Rayos desde el centro -->
+        <span class="dev-beam db1"></span>
+        <span class="dev-beam db2"></span>
+        <span class="dev-beam db3"></span>
+        <span class="dev-beam db4"></span>
+
+        <!-- Pulsos viajando por los rayos -->
+        <span class="dev-pulse dp1"></span>
+        <span class="dev-pulse dp2"></span>
+        <span class="dev-pulse dp3"></span>
+
+      </div>
+    </div>
+
+    <!-- SABER -->
+    <div class="saber" id="saberes">
+      <h2>UNIDAD 3 — SABER</h2>
+
+      <div class="saber-cards">
+        <h3>1. Frameworks para el desarrollo de interfaces de programación de aplicaciones</h3>
+        <button class="open-modal" data-title="Unidad 3 — Saber 1" data-target="#u3-s1">Ver</button>
+      </div>
+
+      <div class="saber-cards">
+        <h3>2. Proceso de desarrollo de una interfaz de programación de aplicaciones (API)</h3>
+        <button class="open-modal" data-title="Unidad 3 — Saber 2" data-target="#u3-s2">Ver</button>
+      </div>
+    </div>
+
+    <!-- SABER HACER -->
+    <div class="saber-hacer" id="saber-hacer">
+      <h2>UNIDAD 3 — SABER HACER</h2>
+
+      <div class="saber-hacer-cards">
+        <h3>1. Comunicación entre servicios</h3>
+        <p>Implementación de GraphQL y gRPC para la comunicación eficiente entre microservicios.</p>
+        <button class="open-modal" data-title="Unidad 3 — Saber Hacer 1" data-target="#u3-h1">Ver</button>
+      </div>
+
+      <div class="saber-hacer-cards">
+        <h3>2. Desarrollo completo de una API REST</h3>
+        <p>Práctica de desarrollo de una API siguiendo las 7 etapas del ciclo de vida.</p>
+        <button class="open-modal" data-title="Unidad 3 — Saber Hacer 2" data-target="#u3-h2">Ver</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h4>Portafolio</h4>
+          <p>Portafolio de evidencias académicas de la materia <strong>Desarrollo Web</strong>.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Datos académicos</h4>
+          <ul>
+            <li>Universidad Tecnológica</li>
+            <li>Carrera: Desarrollo de Software</li>
+            <li>Materia: Desarrollo Web</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Equipo</h4>
+          <p>Aguilar López Naylea Hiromi<br>Rodríguez Galindo Victoria Carolina</p>
+        </div>
+      </div>
+      <div class="footer-line"></div>
+      <div class="footer-bottom">
+        <span>© 2026 — Portafolio de evidencias</span>
+        <span>Desarrollado por Victoria Carolina y Naylea Aguilar</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      <h3 class="modal-title" id="modalTitle">Título</h3>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TEMPLATES -->
+  <template id="u3-s1">
+    <h4>Frameworks para el desarrollo de APIs</h4>
+    <p>Un framework es una estructura base que facilita el desarrollo de aplicaciones al proporcionar herramientas, librerías y convenciones predefinidas.</p>
+
+    <h5>a) Frameworks Backend más populares</h5>
+    <ul>
+      <li><strong>Express.js (Node.js)</strong> — Minimalista y flexible, ideal para APIs REST rápidas.</li>
+      <li><strong>Django REST Framework (Python)</strong> — Potente y con mucha funcionalidad lista para usar.</li>
+      <li><strong>Spring Boot (Java)</strong> — Robusto para aplicaciones empresariales.</li>
+      <li><strong>Laravel (PHP)</strong> — Elegante y con API resources integrados.</li>
+      <li><strong>FastAPI (Python)</strong> — Moderno, muy rápido y con documentación automática.</li>
+    </ul>
+
+    <h5>b) Criterios para elegir un framework</h5>
+    <ul>
+      <li>Lenguaje de programación del equipo.</li>
+      <li>Escala y rendimiento requeridos.</li>
+      <li>Comunidad y documentación disponible.</li>
+      <li>Soporte para autenticación, ORM y pruebas.</li>
+    </ul>
+
+    <h5>c) Comunicación entre servicios</h5>
+    <ul>
+      <li><strong>GraphQL</strong> — Alternativa a REST para solicitar solo los datos necesarios.</li>
+      <li><strong>gRPC</strong> — Comunicación eficiente entre microservicios mediante protocolos binarios.</li>
+      <li><strong>WebSockets</strong> — Para comunicación en tiempo real bidireccional.</li>
+    </ul>
+  </template>
+
+  <template id="u3-s2">
+    <h4>Proceso de desarrollo de una API</h4>
+    <p>El desarrollo de una API sigue un flujo estructurado que garantiza su funcionalidad, seguridad y escalabilidad.</p>
+
+    <h5>Paso 1: Análisis de requerimientos</h5>
+    <ul>
+      <li>Definir qué funciones debe ofrecer la API.</li>
+      <li>Identificar los endpoints y los datos que manejarán.</li>
+    </ul>
+
+    <h5>Paso 2: Diseño de la API</h5>
+    <ul>
+      <li>Diseñar la estructura de rutas (ej. <code>/usuarios</code>, <code>/cursos</code>).</li>
+      <li>Definir métodos HTTP: <code>GET</code>, <code>POST</code>, <code>PUT/PATCH</code>, <code>DELETE</code>.</li>
+      <li>Crear documentación inicial con <strong>Swagger</strong> o <strong>Postman</strong>.</li>
+    </ul>
+
+    <h5>Paso 3: Implementación</h5>
+    <ul>
+      <li>Elegir un framework adecuado (Express, Django REST, Spring Boot, etc.).</li>
+      <li>Programar endpoints y la lógica de negocio.</li>
+      <li>Conectar con la base de datos.</li>
+      <li>Implementar autenticación y seguridad (JWT, OAuth, API Keys).</li>
+    </ul>
+
+    <h5>Paso 4: Pruebas</h5>
+    <ul>
+      <li>Pruebas unitarias de funciones y rutas.</li>
+      <li>Pruebas de integración con la base de datos.</li>
+      <li>Test de consumo con <strong>Postman</strong> o <strong>Insomnia</strong>.</li>
+    </ul>
+
+    <h5>Paso 5: Documentación</h5>
+    <ul>
+      <li>Documentar cada endpoint, parámetros, métodos y respuestas esperadas.</li>
+      <li>Usar herramientas como <strong>Swagger</strong>, <strong>Postman</strong> o <strong>Redoc</strong>.</li>
+    </ul>
+
+    <h5>Paso 6: Despliegue</h5>
+    <ul>
+      <li>Subir la API a un host o cloud (Heroku, AWS, Azure, Vercel).</li>
+      <li>Configurar entorno de producción y variables de entorno.</li>
+    </ul>
+
+    <h5>Paso 7: Mantenimiento</h5>
+    <ul>
+      <li>Monitorear la API (logs, errores).</li>
+      <li>Actualizar endpoints o datos según nuevos requerimientos.</li>
+    </ul>
+  </template>
+
+  <template id="u3-h1">
+    <h4>Comunicación entre servicios</h4>
+    <p>Práctica sobre los distintos mecanismos de comunicación utilizados en arquitecturas modernas de microservicios.</p>
+
+    <h5>GraphQL</h5>
+    <ul>
+      <li>Permite al cliente solicitar exactamente los campos que necesita.</li>
+      <li>Reduce el problema de over-fetching y under-fetching de REST.</li>
+      <li>Un único endpoint maneja todas las consultas y mutaciones.</li>
+      <li>Herramienta práctica: Apollo Server / Apollo Client.</li>
+    </ul>
+
+    <h5>gRPC</h5>
+    <ul>
+      <li>Protocolo de comunicación remota desarrollado por Google.</li>
+      <li>Usa Protocol Buffers (binario) en lugar de JSON → mucho más eficiente.</li>
+      <li>Ideal para comunicación entre microservicios internos.</li>
+      <li>Soporta streaming bidireccional.</li>
+    </ul>
+
+    <h5>WebSockets</h5>
+    <ul>
+      <li>Conexión persistente entre cliente y servidor.</li>
+      <li>Ideal para chats, notificaciones en tiempo real, dashboards en vivo.</li>
+    </ul>
+  </template>
+
+  <template id="u3-h2">
+    <h4>Desarrollo completo de una API REST</h4>
+    <p>Práctica de desarrollo de una API siguiendo el ciclo de vida completo de 7 etapas aplicadas en un proyecto real.</p>
+
+    <h5>Proyecto: API de gestión de estudiantes</h5>
+    <ul>
+      <li><strong>Análisis:</strong> Endpoints para crear, leer, actualizar y eliminar estudiantes.</li>
+      <li><strong>Diseño:</strong> Rutas <code>GET /estudiantes</code>, <code>POST /estudiantes</code>, <code>PUT /estudiantes/:id</code>, <code>DELETE /estudiantes/:id</code>.</li>
+      <li><strong>Implementación:</strong> Node.js + Express + MySQL.</li>
+      <li><strong>Pruebas:</strong> Validación con Postman de todos los endpoints.</li>
+      <li><strong>Documentación:</strong> Colección Postman exportada.</li>
+      <li><strong>Despliegue:</strong> Publicado en servidor local con XAMPP.</li>
+      <li><strong>Mantenimiento:</strong> Corrección de errores y mejora de validaciones.</li>
+    </ul>
+  </template>
+
+  <script>
+  (() => {
+    const nav = document.getElementById("navMagic");
+    if (!nav) return;
+    const underline = nav.querySelector(".nav-underline");
+    const links = [...nav.querySelectorAll(".nav-link")];
+
+    function moveUnderlineTo(el){
+      const navRect = nav.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      underline.style.width = r.width + "px";
+      underline.style.transform = `translateX(${r.left - navRect.left}px)`;
+      underline.style.opacity = "1";
+    }
+    if (links.length > 2) moveUnderlineTo(links[2]);
+    links.forEach(link => link.addEventListener("mouseenter", () => moveUnderlineTo(link)));
+    nav.addEventListener("mouseleave", () => { if (links.length > 2) moveUnderlineTo(links[2]); });
+  })();
+
+  (() => {
+    const backdrop = document.getElementById("modalBackdrop");
+    const closeBtn = document.getElementById("modalClose");
+    const body = document.getElementById("modalBody");
+    const title = document.getElementById("modalTitle");
+
+    function openModal(t, tplSelector){
+      const tpl = document.querySelector(tplSelector);
+      if (!tpl) return;
+      title.textContent = t || "Detalle";
+      body.innerHTML = "";
+      body.appendChild(tpl.content.cloneNode(true));
+      backdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal(){
+      backdrop.hidden = true;
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".open-modal");
+      if (btn) openModal(btn.dataset.title, btn.dataset.target);
+      if (e.target === backdrop) closeModal();
+    });
+    closeBtn.addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !backdrop.hidden) closeModal(); });
+  })();
+  </script>
+</body>
+</html>

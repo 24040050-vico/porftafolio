@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unidad 2 — Portafolio</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/unidades.css">
+
+  <!-- FIX NAV dropdown + animación API (no rompe tu CSS) -->
+  <style>
+    /* ===== NAV dropdown (para que NO mueva el nav) ===== */
+    #navMagic { position: relative; }
+    #navUnits { position: relative; }
+
+    /* submenu flotante, centrado bajo "Unidades" */
+    #navUnits .submenu{
+      list-style: none;
+      margin: 0;
+      padding: 10px;
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 360px;
+      max-width: min(520px, 90vw);
+
+      display: none;
+      z-index: 9999;
+
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(10,10,12,.72);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 25px 80px rgba(0,0,0,.75);
+    }
+
+    #navUnits .submenu li{ margin: 0; }
+    #navUnits .submenu a{
+      display: block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: rgba(207,214,226,.92);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: .2px;
+      line-height: 1.25rem;
+      white-space: normal;
+    }
+    #navUnits .submenu a:hover{
+      background: rgba(255,255,255,.08);
+      color: #fff;
+    }
+
+    /* abre por hover en PC */
+    @media (hover:hover){
+      #navUnits:hover .submenu{ display:block; }
+    }
+    /* clase open para móvil (con JS) */
+    #navUnits.open .submenu{ display:block; }
+
+    /* ===== Animación API ===== */
+    .api-lab{
+      width: min(460px, 100%);
+      height: 260px;
+      position: relative;
+      justify-self: center;
+      align-self: center;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      box-shadow: 0 18px 60px rgba(0,0,0,.70), 0 0 0 1px rgba(255,255,255,.04) inset;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .api-lab::before{
+      content:"";
+      position:absolute; inset:-35%;
+      background: radial-gradient(420px 260px at 28% 18%, rgba(255,255,255,.12), transparent 60%);
+      opacity:.75;
+      animation: apiSheen 5.2s ease-in-out infinite alternate;
+      pointer-events:none;
+    }
+    @keyframes apiSheen{
+      0%{ transform: translate(-2%, -2%) rotate(-2deg); }
+      100%{ transform: translate(2%, 2%) rotate(2deg); }
+    }
+
+    .api-node{
+      position:absolute;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset;
+      color: rgba(232,237,245,.95);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: .5px;
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .api-node small{
+      font-weight: 700;
+      opacity: .75;
+      letter-spacing: .3px;
+    }
+
+    .api-client{ left: 16px; top: 24px; }
+    .api-gw{ left: 50%; top: 24px; transform: translateX(-50%); }
+    .api-service{ right: 16px; top: 24px; }
+    .api-endpoints{ left: 18px; bottom: 20px; width: 45%; }
+    .api-status{ right: 18px; bottom: 20px; width: 45%; }
+
+    .api-box{
+      margin-top: 8px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding-top: 8px;
+      display:grid;
+      gap: 6px;
+      font-weight: 600;
+      opacity: .92;
+    }
+    .api-line{
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(210,225,245,.86);
+    }
+    .api-pill{
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07);
+      font-weight: 800;
+      font-size: 11px;
+      color: rgba(245,248,252,.98);
+    }
+
+    /* “paquetes” viajando */
+    .api-packet{
+      position:absolute;
+      top: 92px;
+      left: 36px;
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(220,235,255,.25));
+      box-shadow: 0 0 18px rgba(220,235,255,.25);
+      opacity:.9;
+      animation: packetGo 2.8s ease-in-out infinite;
+    }
+    .api-packet.p2{ top: 118px; animation-delay: .6s; opacity:.75; }
+    .api-packet.p3{ top: 144px; animation-delay: 1.2s; opacity:.6; }
+
+    @keyframes packetGo{
+      0%{ transform: translateX(0) scale(1); opacity:.2; }
+      15%{ opacity:.95; }
+      50%{ transform: translateX(190px) scale(1.05); }
+      85%{ opacity:.95; }
+      100%{ transform: translateX(360px) scale(.9); opacity:.15; }
+    }
+
+    .api-wire{
+      position:absolute;
+      left: 32px;
+      right: 32px;
+      top: 132px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+      box-shadow: 0 0 22px rgba(220,235,255,.12);
+      opacity: .55;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="bg-orb spin" style="width:10px;height:10px;left:10%;top:18%;--dx:40px;--dy:-60px;--dur:18s;--s:1.15;"></span>
+    <span class="bg-orb"      style="width:7px;height:7px;left:22%;top:72%;--dx:-30px;--dy:-70px;--dur:22s;--s:1.10;"></span>
+    <span class="bg-orb spin" style="width:12px;height:12px;left:46%;top:26%;--dx:55px;--dy:-40px;--dur:20s;--s:1.20;"></span>
+    <span class="bg-orb"      style="width:8px;height:8px;left:64%;top:62%;--dx:35px;--dy:-85px;--dur:24s;--s:1.12;"></span>
+  </div>
+
+  <div class="container">
+    <header class="nav">
+      <div class="nav-left logo" onclick="location.href='index.html#inicio'">
+        <span class="logo-icon"></span><span class="logo-text">PORTAFOLIO</span>
+      </div>
+
+      <!-- ✅ id SOLO una vez -->
+      <nav class="nav-right" id="navMagic">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="introduccion.html" class="nav-link">Introducción</a>
+
+        <!-- ✅ dropdown correcto -->
+        <div class="nav-item" id="navUnits">
+          <a href="#" class="nav-link">Unidades ▾</a>
+          <ul class="submenu">
+            <li><a href="unidad1.html">INTRODUCCIÓN AL DESARROLLO WEB ORIENTADO A SERVICIOS</a></li>
+            <li><a href="unidad2.html">IMPLEMENTACIÓN DE API</a></li>
+            <li><a href="unidad3.html">DESARROLLO API</a></li>
+            <li><a href="unidad4.html">IMPLEMENTACIÓN</a></li>
+          </ul>
+        </div>
+
+        <a href="perfil.html" class="nav-link">Perfil</a>
+        <span class="nav-underline" aria-hidden="true"></span>
+      </nav>
+    </header>
+
+    <hr>
+
+    <div class="introduccion" id="introduccion">
+      <h2>UNIDAD 2. IMPLEMENTACIÓN DE INTERFAZ DE PROGRAMACIÓN DE APLICACIONES (API)</h2>
+      <p>
+        El objetivo de la unidad es comprender el concepto de API y su importancia en el desarrollo de software.
+        Aprender a diseñar e implementar APIs RESTful utilizando buenas prácticas y estándares.
+        Familiarizarse con herramientas y tecnologías comunes para la creación y consumo de APIs.
+      </p>
+
+      <!-- ✅ ANIMACIÓN ESPECIAL UNIDAD 2 (API) -->
+      <div class="api-lab" aria-hidden="true" title="Flujo API: cliente → gateway → servicio → respuesta">
+        <div class="api-node api-client">{} <span>CLIENTE</span></div>
+        <div class="api-node api-gw">API <small>Gateway</small></div>
+        <div class="api-node api-service">⚙️ <span>SERVICIO</span></div>
+
+        <div class="api-wire"></div>
+        <span class="api-packet p1"></span>
+        <span class="api-packet p2"></span>
+        <span class="api-packet p3"></span>
+
+        <div class="api-node api-endpoints">
+          ENDPOINTS
+          <div class="api-box">
+            <div class="api-line"><span>GET /users</span><span class="api-pill">GET</span></div>
+            <div class="api-line"><span>POST /login</span><span class="api-pill">POST</span></div>
+            <div class="api-line"><span>PUT /profile</span><span class="api-pill">PUT</span></div>
+            <div class="api-line"><span>DELETE /item/:id</span><span class="api-pill">DEL</span></div>
+          </div>
+        </div>
+
+        <div class="api-node api-status">
+          RESPUESTA
+          <div class="api-box">
+            <div class="api-line"><span>200 OK</span><span class="api-pill">✅</span></div>
+            <div class="api-line"><span>401</span><span class="api-pill">⚠️</span></div>
+            <div class="api-line"><span>JSON</span><span class="api-pill">{ }</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="saber" id="saberes">
+      <h2>UNIDAD 2 — SABER</h2>
+
+      <div class="saber-cards">
+        <h3>Tema 1. Geolocalización</h3>
+        <button class="open-modal" data-title="Unidad 2 — Saber Tema 1" data-target="#u2-s1">Ver</button>
+      </div>
+
+      <div class="saber-cards">
+        <h3>Tema 2. Redes Sociales</h3>
+        <button class="open-modal" data-title="Unidad 2 — Saber Tema 2" data-target="#u2-s2">Ver</button>
+      </div>
+
+      <div class="saber-cards">
+        <h3>Tema 3. Bases de Datos</h3>
+        <button class="open-modal" data-title="Unidad 2 — Saber Tema 3" data-target="#u2-s3">Ver</button>
+      </div>
+
+      <div class="saber-cards">
+        <h3>Tema 4. Plataformas On-Line</h3>
+        <button class="open-modal" data-title="Unidad 2 — Saber Tema 4" data-target="#u2-s4">Ver</button>
+      </div>
+
+      <div class="saber-cards">
+        <h3>Tema 5. Plataformas Streaming</h3>
+        <button class="open-modal" data-title="Unidad 2 — Saber Tema 5" data-target="#u2-s5">Ver</button>
+      </div>
+    </div>
+
+    <!-- ✅ Templates (corrige ul y formato) -->
+    <template id="u2-s1">
+      <h4>Geolocalización</h4>
+      <p>Permite a una página web identificar la ubicación del usuario (con autorización) para mostrar mapas, rutas o lugares cercanos.</p>
+      <h5>Tipos</h5>
+      <ul>
+        <li><b>GPS:</b> ubicación precisa usando satélites.</li>
+        <li><b>Wi-Fi:</b> ubicación por redes cercanas.</li>
+        <li><b>IP:</b> ubicación aproximada por dirección IP.</li>
+      </ul>
+    </template>
+
+    <template id="u2-s2">
+      <h4>Redes Sociales</h4>
+      <p>Plataformas digitales para interacción y comunicación. En web se integran para mejorar experiencia y acceso a servicios.</p>
+      <h5>Tipos</h5>
+      <ul>
+        <li><b>Personales:</b> comunicación social.</li>
+        <li><b>Profesionales:</b> ámbito laboral.</li>
+        <li><b>Contenido:</b> imágenes, videos o textos.</li>
+      </ul>
+    </template>
+
+    <template id="u2-s3">
+      <h4>Bases de Datos</h4>
+      <p>Permiten almacenar y gestionar información de forma organizada para que la web sea dinámica.</p>
+      <h5>Tipos</h5>
+      <ul>
+        <li><b>Relacionales:</b> datos en tablas.</li>
+        <li><b>No relacionales:</b> datos flexibles.</li>
+        <li><b>En la nube:</b> accesibles por internet.</li>
+      </ul>
+    </template>
+
+    <template id="u2-s4">
+      <h4>Plataformas On-Line</h4>
+      <p>Sistemas que funcionan en internet para acceder a servicios desde cualquier lugar/dispositivo.</p>
+      <h5>Tipos</h5>
+      <ul>
+        <li><b>Educativas:</b> cursos y aulas virtuales.</li>
+        <li><b>E-commerce:</b> venta de productos/servicios.</li>
+        <li><b>Servicios digitales:</b> gestión y colaboración.</li>
+      </ul>
+    </template>
+
+    <template id="u2-s5">
+      <h4>Plataformas Streaming</h4>
+      <p>Transmiten contenido multimedia en tiempo real o bajo demanda sin descargar todo el archivo.</p>
+      <h5>Tipos</h5>
+      <ul>
+        <li><b>Video:</b> películas y series.</li>
+        <li><b>Audio:</b> música y podcasts.</li>
+        <li><b>En vivo:</b> transmisiones en tiempo real.</li>
+      </ul>
+    </template>
+
+    <div class="saber-hacer" id="saber-hacer">
+      <h2>UNIDAD 2 — SABER HACER</h2>
+
+      <div class="saber-hacer-cards">
+        <h3>1. Geolocalización</h3>
+        <p>Diseñe un sitio que muestre una determinada localización en un mapa.</p>
+        <button class="open-modal" data-title="Unidad 2 — Saber hacer 1" data-target="#u2-h1">Ver</button>
+      </div>
+
+      <div class="saber-hacer-cards">
+        <h3>2. (Práctica por definir)</h3>
+        <button class="open-modal" data-title="Unidad 2 — Saber hacer 2" data-target="#u2-h2">Ver</button>
+      </div>
+    </div>
+
+    <template id="u2-h1">
+      <h4>Requisitos</h4>
+      <ul>
+        <li>¿Qué es geolocalización?</li>
+        <li>Tipos de geolocalización más utilizados.</li>
+        <li>5 aplicaciones que usen geolocalización.</li>
+        <li>¿Qué es una API?</li>
+        <li>¿Cómo se genera una clave API?</li>
+        <li>Tipos de Ubicación (temas vistos).</li>
+      </ul>
+      <p>
+        <b>Sitio web:</b>
+        <a href="https://2404004lea.github.io/Geolocalizaci-n/" target="_blank" rel="noopener">Ver proyecto de Geolocalización</a>
+      </p>
+    </template>
+
+    <template id="u2-h2">
+      <h4>Práctica por definir</h4>
+      <p>Contenido aquí…</p>
+    </template>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h4>Portafolio</h4>
+          <p>Portafolio de evidencias académicas de la materia <strong>Desarrollo Web</strong>.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Datos académicos</h4>
+          <ul>
+            <li>Universidad Tecnológica</li>
+            <li>Carrera: Desarrollo de Software</li>
+            <li>Materia: Desarrollo Web</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Equipo</h4>
+          <p>Aguilar López Naylea Hiromi<br>Rodríguez Galindo Victoria Carolina</p>
+        </div>
+      </div>
+      <div class="footer-line"></div>
+      <div class="footer-bottom">
+        <span>© 2026 — Portafolio de evidencias</span>
+        <span>Desarrollado por Victoria Carolina y Naylea Aguilar</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ✅ MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      <h3 class="modal-title" id="modalTitle">Título</h3>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+  /* underline nav */
+  (() => {
+    const nav = document.getElementById("navMagic");
+    if (!nav) return;
+
+    const underline = nav.querySelector(".nav-underline");
+    const links = [...nav.querySelectorAll(".nav-link")];
+
+    function moveUnderlineTo(el){
+      if (!underline || !el) return;
+      const navRect = nav.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      underline.style.width = r.width + "px";
+      underline.style.transform = `translateX(${r.left - navRect.left}px)`;
+      underline.style.opacity = "1";
+    }
+
+    // activa visualmente "Unidades"
+    const unidadesLink = document.querySelector("#navUnits > .nav-link");
+    if (unidadesLink) moveUnderlineTo(unidadesLink);
+
+    links.forEach(link => link.addEventListener("mouseenter", () => moveUnderlineTo(link)));
+    nav.addEventListener("mouseleave", () => { if (unidadesLink) moveUnderlineTo(unidadesLink); });
+  })();
+
+  /* dropdown click (móvil) */
+  (() => {
+    const wrapper = document.getElementById("navUnits");
+    if (!wrapper) return;
+    const trigger = wrapper.querySelector(".nav-link");
+    const submenu = wrapper.querySelector(".submenu");
+    if (!trigger || !submenu) return;
+
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      wrapper.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!wrapper.contains(e.target)) wrapper.classList.remove("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") wrapper.classList.remove("open");
+    });
+  })();
+
+  /* modal */
+  (() => {
+    const backdrop = document.getElementById("modalBackdrop");
+    const closeBtn = document.getElementById("modalClose");
+    const body = document.getElementById("modalBody");
+    const title = document.getElementById("modalTitle");
+
+    function openModal(t, tplSelector){
+      const tpl = document.querySelector(tplSelector);
+      if (!tpl) return;
+      title.textContent = t || "Detalle";
+      body.innerHTML = "";
+      body.appendChild(tpl.content.cloneNode(true));
+      backdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(){
+      backdrop.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".open-modal");
+      if (btn) openModal(btn.dataset.title, btn.dataset.target);
+      if (e.target === backdrop) closeModal();
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !backdrop.hidden) closeModal();
+    });
+  })();
+  </script>
+</body>
+</html>
